@@ -44,7 +44,7 @@ def tabella_articoli(risultato: dict, anagrafica: dict[str, dict]) -> pd.DataFra
             quantita_ordinata = quantita_ordinata + ordine["quantita"]
         righe.append({
             "Codice": codice,
-            "Decrizione": articolo["descrizione"],
+            "Descrizione": articolo["descrizione"],
             "Livello": record["livello"],
             "Provenienza": articolo["provenienza"],
             "Regola": record["regola"],
