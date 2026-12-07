@@ -1,0 +1,69 @@
+<style>
+.mrp-banner {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, black 0%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(to right, black 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+.mrp-onda {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+}
+.mrp-onda1 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27700%27%20height%3D%27150%27%20viewBox%3D%270%200%20700%20150%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C150%20L0.0%2C78.0%20L11.7%2C79.7%20L23.3%2C81.3%20L35.0%2C82.9%20L46.7%2C84.5%20L58.3%2C86.0%20L70.0%2C87.4%20L81.7%2C88.7%20L93.3%2C89.9%20L105.0%2C90.9%20L116.7%2C91.9%20L128.3%2C92.6%20L140.0%2C93.2%20L151.7%2C93.7%20L163.3%2C93.9%20L175.0%2C94.0%20L186.7%2C93.9%20L198.3%2C93.7%20L210.0%2C93.2%20L221.7%2C92.6%20L233.3%2C91.9%20L245.0%2C90.9%20L256.7%2C89.9%20L268.3%2C88.7%20L280.0%2C87.4%20L291.7%2C86.0%20L303.3%2C84.5%20L315.0%2C82.9%20L326.7%2C81.3%20L338.3%2C79.7%20L350.0%2C78.0%20L361.7%2C76.3%20L373.3%2C74.7%20L385.0%2C73.1%20L396.7%2C71.5%20L408.3%2C70.0%20L420.0%2C68.6%20L431.7%2C67.3%20L443.3%2C66.1%20L455.0%2C65.1%20L466.7%2C64.1%20L478.3%2C63.4%20L490.0%2C62.8%20L501.7%2C62.3%20L513.3%2C62.1%20L525.0%2C62.0%20L536.7%2C62.1%20L548.3%2C62.3%20L560.0%2C62.8%20L571.7%2C63.4%20L583.3%2C64.1%20L595.0%2C65.1%20L606.7%2C66.1%20L618.3%2C67.3%20L630.0%2C68.6%20L641.7%2C70.0%20L653.3%2C71.5%20L665.0%2C73.1%20L676.7%2C74.7%20L688.3%2C76.3%20L700.0%2C78.0%20L700%2C150%20Z%27%20fill%3D%27%23C99700%27/%3E%3C/svg%3E"); background-size: 700px 150px; opacity: 0.5; animation: mrp-scorri1 22s linear infinite normal; }
+@keyframes mrp-scorri1 { from { background-position: 0 0; } to { background-position: 700px 0; } }
+.mrp-onda2 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27560%27%20height%3D%27150%27%20viewBox%3D%270%200%20560%20150%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C150%20L0.0%2C98.0%20L9.3%2C99.4%20L18.7%2C100.7%20L28.0%2C102.0%20L37.3%2C103.3%20L46.7%2C104.5%20L56.0%2C105.6%20L65.3%2C106.7%20L74.7%2C107.7%20L84.0%2C108.5%20L93.3%2C109.3%20L102.7%2C109.9%20L112.0%2C110.4%20L121.3%2C110.7%20L130.7%2C110.9%20L140.0%2C111.0%20L149.3%2C110.9%20L158.7%2C110.7%20L168.0%2C110.4%20L177.3%2C109.9%20L186.7%2C109.3%20L196.0%2C108.5%20L205.3%2C107.7%20L214.7%2C106.7%20L224.0%2C105.6%20L233.3%2C104.5%20L242.7%2C103.3%20L252.0%2C102.0%20L261.3%2C100.7%20L270.7%2C99.4%20L280.0%2C98.0%20L289.3%2C96.6%20L298.7%2C95.3%20L308.0%2C94.0%20L317.3%2C92.7%20L326.7%2C91.5%20L336.0%2C90.4%20L345.3%2C89.3%20L354.7%2C88.3%20L364.0%2C87.5%20L373.3%2C86.7%20L382.7%2C86.1%20L392.0%2C85.6%20L401.3%2C85.3%20L410.7%2C85.1%20L420.0%2C85.0%20L429.3%2C85.1%20L438.7%2C85.3%20L448.0%2C85.6%20L457.3%2C86.1%20L466.7%2C86.7%20L476.0%2C87.5%20L485.3%2C88.3%20L494.7%2C89.3%20L504.0%2C90.4%20L513.3%2C91.5%20L522.7%2C92.7%20L532.0%2C94.0%20L541.3%2C95.3%20L550.7%2C96.6%20L560.0%2C98.0%20L560%2C150%20Z%27%20fill%3D%27%23B8860B%27/%3E%3C/svg%3E"); background-size: 560px 150px; opacity: 0.62; animation: mrp-scorri2 17s linear infinite reverse; }
+@keyframes mrp-scorri2 { from { background-position: 0 0; } to { background-position: 560px 0; } }
+.mrp-onda3 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27466%27%20height%3D%27150%27%20viewBox%3D%270%200%20466%20150%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C150%20L0.0%2C118.0%20L7.8%2C119.0%20L15.5%2C120.1%20L23.3%2C121.1%20L31.1%2C122.1%20L38.8%2C123.0%20L46.6%2C123.9%20L54.4%2C124.7%20L62.1%2C125.4%20L69.9%2C126.1%20L77.7%2C126.7%20L85.4%2C127.1%20L93.2%2C127.5%20L101.0%2C127.8%20L108.7%2C127.9%20L116.5%2C128.0%20L124.3%2C127.9%20L132.0%2C127.8%20L139.8%2C127.5%20L147.6%2C127.1%20L155.3%2C126.7%20L163.1%2C126.1%20L170.9%2C125.4%20L178.6%2C124.7%20L186.4%2C123.9%20L194.2%2C123.0%20L201.9%2C122.1%20L209.7%2C121.1%20L217.5%2C120.1%20L225.2%2C119.0%20L233.0%2C118.0%20L240.8%2C117.0%20L248.5%2C115.9%20L256.3%2C114.9%20L264.1%2C113.9%20L271.8%2C113.0%20L279.6%2C112.1%20L287.4%2C111.3%20L295.1%2C110.6%20L302.9%2C109.9%20L310.7%2C109.3%20L318.4%2C108.9%20L326.2%2C108.5%20L334.0%2C108.2%20L341.7%2C108.1%20L349.5%2C108.0%20L357.3%2C108.1%20L365.0%2C108.2%20L372.8%2C108.5%20L380.6%2C108.9%20L388.3%2C109.3%20L396.1%2C109.9%20L403.9%2C110.6%20L411.6%2C111.3%20L419.4%2C112.1%20L427.2%2C113.0%20L434.9%2C113.9%20L442.7%2C114.9%20L450.5%2C115.9%20L458.2%2C117.0%20L466.0%2C118.0%20L466%2C150%20Z%27%20fill%3D%27%23966900%27/%3E%3C/svg%3E"); background-size: 466px 150px; opacity: 0.78; animation: mrp-scorri3 13s linear infinite normal; }
+@keyframes mrp-scorri3 { from { background-position: 0 0; } to { background-position: 466px 0; } }
+.mrp-bolla {
+  position: absolute;
+  bottom: -20px;
+  border: 2px solid rgba(235, 172, 0, 0.85);
+  border-radius: 50%;
+  animation-name: mrp-sali;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes mrp-sali {
+  0%   { transform: translate(0, 0);         opacity: 0; }
+  15%  { opacity: 0.9; }
+  50%  { transform: translate(8px, -85px); }
+  100% { transform: translate(-4px, -175px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mrp-onda, .mrp-bolla { animation: none; }
+}
+</style>
+<div class="mrp-banner">
+  <div class="mrp-onda mrp-onda1"></div>
+  <div class="mrp-onda mrp-onda2"></div>
+  <div class="mrp-onda mrp-onda3"></div>
+  <div class="mrp-bolla" style="left:33.1%; width:8px; height:8px; animation-duration:13.6s; animation-delay:-1.0s;"></div>
+  <div class="mrp-bolla" style="left:53.4%; width:10px; height:10px; animation-duration:9.4s; animation-delay:-4.8s;"></div>
+  <div class="mrp-bolla" style="left:5.6%; width:11px; height:11px; animation-duration:9.5s; animation-delay:-0.9s;"></div>
+  <div class="mrp-bolla" style="left:42.8%; width:16px; height:16px; animation-duration:9.9s; animation-delay:-2.2s;"></div>
+  <div class="mrp-bolla" style="left:62.2%; width:17px; height:17px; animation-duration:13.0s; animation-delay:-5.2s;"></div>
+  <div class="mrp-bolla" style="left:95.7%; width:7px; height:7px; animation-duration:15.0s; animation-delay:-4.3s;"></div>
+  <div class="mrp-bolla" style="left:15.8%; width:7px; height:7px; animation-duration:11.2s; animation-delay:-9.1s;"></div>
+  <div class="mrp-bolla" style="left:19.3%; width:13px; height:13px; animation-duration:13.5s; animation-delay:-5.0s;"></div>
+  <div class="mrp-bolla" style="left:54.6%; width:7px; height:7px; animation-duration:9.4s; animation-delay:-1.9s;"></div>
+  <div class="mrp-bolla" style="left:67.3%; width:11px; height:11px; animation-duration:11.2s; animation-delay:-6.6s;"></div>
+  <div class="mrp-bolla" style="left:45.5%; width:10px; height:10px; animation-duration:14.6s; animation-delay:-10.2s;"></div>
+  <div class="mrp-bolla" style="left:25.4%; width:13px; height:13px; animation-duration:12.7s; animation-delay:-11.1s;"></div>
+  <div class="mrp-bolla" style="left:72.0%; width:9px; height:9px; animation-duration:15.9s; animation-delay:-1.9s;"></div>
+  <div class="mrp-bolla" style="left:42.1%; width:15px; height:15px; animation-duration:10.1s; animation-delay:-4.9s;"></div>
+  <div class="mrp-bolla" style="left:5.8%; width:14px; height:14px; animation-duration:14.4s; animation-delay:-8.2s;"></div>
+  <div class="mrp-bolla" style="left:86.0%; width:10px; height:10px; animation-duration:13.9s; animation-delay:-8.2s;"></div>
+  <div class="mrp-bolla" style="left:57.7%; width:11px; height:11px; animation-duration:14.9s; animation-delay:-14.1s;"></div>
+  <div class="mrp-bolla" style="left:47.5%; width:14px; height:14px; animation-duration:9.4s; animation-delay:-6.6s;"></div>
+  <div class="mrp-bolla" style="left:64.1%; width:18px; height:18px; animation-duration:14.8s; animation-delay:-4.2s;"></div>
+  <div class="mrp-bolla" style="left:39.0%; width:14px; height:14px; animation-duration:9.2s; animation-delay:-4.2s;"></div>
+  <div class="mrp-bolla" style="left:18.1%; width:7px; height:7px; animation-duration:9.4s; animation-delay:-7.2s;"></div>
+  <div class="mrp-bolla" style="left:14.4%; width:9px; height:9px; animation-duration:11.7s; animation-delay:-10.2s;"></div>
+  <div class="mrp-bolla" style="left:9.7%; width:11px; height:11px; animation-duration:12.8s; animation-delay:-11.3s;"></div>
+  <div class="mrp-bolla" style="left:80.7%; width:16px; height:16px; animation-duration:10.9s; animation-delay:-4.5s;"></div>
+  <div class="mrp-bolla" style="left:36.4%; width:17px; height:17px; animation-duration:15.7s; animation-delay:-2.4s;"></div>
+  <div class="mrp-bolla" style="left:18.9%; width:9px; height:9px; animation-duration:10.6s; animation-delay:-5.2s;"></div>
+</div>

@@ -1,0 +1,32 @@
+[theme]
+font = "sans serif"
+
+[theme.light]
+primaryColor = "#e0a800"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FFF6D6"
+textColor = "#1A1A1A"
+
+
+[theme.dark]
+primaryColor = "#FFC20E"
+backgroundColor = "#121212"
+secondaryBackgroundColor = "#1E1E1E"
+textColor = "#F5F5F5"
+
+
+
+#[theme]
+#primaryColor = "#E0A800"
+#backgroundColor = "#FFFFFF"
+#secondaryBackgroundColor = "#F4F4F4"
+#textColor = "#1A1A1A"
+#font = "sans serif"
+
+#[them.sidebar]
+#backgroundColor = "#111111"
+#secondaryBackgroundColor = "#1E1E1E"
+#textColor = "#FFFFFF"
+
+#[client]
+#toolbarMode = "viewer"

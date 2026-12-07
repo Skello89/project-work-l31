@@ -20,8 +20,11 @@ from mrp.tabelle import (
 )
 
 PERCORSO_JSON = Path(__file__).parent / "data" / "prodotto.json"
+CARTELLA_ASSETS = Path(__file__).parent / "assets"
 
 #scenari selezionabili: nome mostrato -> regola forzata -> None = regole archivio
+COLORE_PRINCIPALE = "#E0A800"
+COLORI_SCENARI = ["#555555", "#E0A800", "#B0B0B0"]
 SCENARI_DASHBOARD = {
     "Base (regole da archivio)": None,
     "Tutto L4L": "L4L",
@@ -51,7 +54,7 @@ def calcola_confronto() -> pd.DataFrame:
 #righe ordini da sollecitare evidenziate di rosso
 def evidenzia_solleciti(riga: pd.Series) -> list[str]:
     if riga["Da sollecitare"]:
-        return ["background-color: #f8d7da"] * len(riga)
+        return ["background-color: rgba(220, 53, 69, 0.25)"] * len(riga)
     return [""] * len(riga)
 
 
@@ -62,9 +65,24 @@ def in_excel(tabella: pd.DataFrame) -> bytes:
     return buffer.getvalue()
 
 
+@st.dialog("Dettaglio indicatore", width="large")
+def mostra_dettaglio(titolo: str, tabella: pd.DataFrame, evidenzia: bool = False) -> None:
+    st.subheader(titolo)
+    st.caption(f"{len(tabella)} righe")
+    if evidenzia:
+        st.dataframe(tabella.style.apply(evidenzia_solleciti, axis=1), hide_index=True)
+    else:
+        st.dataframe(tabella, hide_index=True)
+
+
 #impostazioni della pagina e barra laterale
 st.set_page_config(page_title="MRP - Project Work 27", layout="wide")
+banner = CARTELLA_ASSETS / "banner.html"
+
+if banner.exists():
+    st.html(banner)
 st.title("Pianificazione dei fabbisogni di materiale (MRP)")
+st.caption("Project Work 27 - Distinta base, esplosione MRP e piano degli approvvigionamenti")
 
 modello = carica_modello()
 anagrafica = modello["anagrafica"]
@@ -80,24 +98,47 @@ st.sidebar.write(f"**Articoli:** {len(anagrafica)}")
 risultato = calcola_mrp(regola_forzata)
 ordini = tabella_ordini(risultato["ordini"])
 indicatori = calcola_indicatori(risultato)
+articoli = tabella_articoli(risultato, anagrafica)
 
 
 #indicatori di sintesi
 st.subheader(f"Indicatori di sintesi - {nome_scenario}")
 colonna1, colonna2, colonna3, colonna4 = st.columns(4)
-colonna1.metric("Ordini pianificati", indicatori["N. Ordini"])
-colonna2.metric("Da sollecitare", indicatori["Ordini da sollecitare"])
-colonna3.metric("Quantità totale ordinata", indicatori["Quantità totale ordinata"])
-colonna4.metric("Scorta media", indicatori["Scorta Media"])
+colonna1.metric("Ordini pianificati", indicatori["N. Ordini"], border=True)
+colonna2.metric("Da sollecitare", indicatori["Ordini da sollecitare"], border=True)
+colonna3.metric("Quantità totale ordinata", indicatori["Quantità totale ordinata"], border=True)
+colonna4.metric("Scorta media", indicatori["Scorta Media"], border=True)
+
+if colonna1.button("📋 Vedi elenco", key="dettagli_ordini", width="stretch"):
+    mostra_dettaglio("Tutti gli ordini pianificati", ordini, evidenzia=True)
+
+if colonna2.button("📋 Vedi elenco", key="dettaglio_solleciti", width="stretch"):
+    solleciti = ordini[ordini["Da sollecitare"]]
+    mostra_dettaglio("Ordini da sollecitare", solleciti, evidenzia=True)
+
+if colonna3.button("📋 Vedi elenco", key="dettaglio_quantita", width="stretch"):
+    con_ordini = articoli[articoli["N. Ordini"] > 0]
+    con_ordini = con_ordini.sort_values("Quantità Ordinata", ascending=False)
+    mostra_dettaglio(
+        "Quantità ordinata per articolo",
+        con_ordini[["Codice", "Descrizione", "Provenienza", "N. Ordini", "Quantità Ordinata"]],
+    )
+
+if colonna4.button("📋 Vedi elenco", key="dettaglio_scorte", width="stretch"):
+    scorte = articoli.sort_values("Scorta Media", ascending=False)
+    mostra_dettaglio(
+        "Scorta media per articolo",
+        scorte[["Codice", "Descrizione", "Regola", "Scorta Media"]],
+    )
 
 
 #schede
 scheda_bom, scheda_archivio, scheda_record, scheda_ordini, scheda_scenari = st.tabs([
-    "Distinta base",
-    "Archivio articoli",
-    "Record MRP",
-    "Piano ordini",
-    "Confronto scenari",
+    "🧩 Distinta base",
+    "📋 Archivio articoli",
+    "📈 Record MRP",
+    "🚚 Piano ordini",
+    "⚖️ Confronto scenari",
 ])
 
 
@@ -149,7 +190,9 @@ with scheda_record:
         y="Disponibile previsto",
         markers=True,
         title=f"Disponibilità prevista di {codice}",
+        color_discrete_sequence=[COLORE_PRINCIPALE],
     )
+    grafico.update_traces(fill="tozeroy")
     grafico.add_hline(
         y=articolo["scorta_sicurezza"],
         line_dash="dash",
@@ -157,6 +200,7 @@ with scheda_record:
         annotation_text="Scorta di sicurezza",
     )
     st.plotly_chart(grafico)
+
 
     st.write("**Ordini pianificati per questo articolo**")
     ordini_articolo = ordini[ordini["Codice"] == codice]
@@ -204,13 +248,38 @@ with scheda_scenari:
     st.dataframe(confronto, hide_index=True)
 
     grafico1, grafico2 = st.columns(2)
-    grafico1.plotly_chart(
-        px.bar(confronto, x="Scenario", y="N. Ordini", title="Numero di ordini")
+    barre_ordini = px.bar(
+        confronto,
+        x="Scenario",
+        y="N. Ordini",
+        title="Numero di ordini",
+        color="Scenario",
+        color_discrete_sequence=COLORI_SCENARI,
     )
-    grafico2.plotly_chart(
-        px.bar(confronto, x="Scenario", y="Scorta Media", title="Scorta Media")
-    )
+    barre_ordini.update_layout(showlegend=False)
+    grafico1.plotly_chart(barre_ordini)
 
+    barre_scorta = px.bar(
+        confronto,
+        x="Scenario",
+        y="Scorta Media",
+        title="Scorta Media",
+        color="Scenario",
+        color_discrete_sequence=COLORI_SCENARI,
+    )
+    barre_scorta.update_layout(showlegend=False)
+    grafico2.plotly_chart(barre_scorta)
+
+
+#guida scenari
+with st.expander("ℹ️ Come leggere la dashboard"):
+    st.write("""
+        - Scegli lo **Scenario di calcolo** nella barra laterale.
+        - Gli **indicatori** in alto riassumono il piano.
+        - Nelle schede trovi: la **Distinta Base**, l'**Archivio Articoli**,
+        il **Record MRP** di ogni MRP con il grafico delle disponibilità,
+        il **Piano Ordini** (in rosso gli ordini da sollecitare) e il **Confronto** tra gli scenari.
+    """)
 
 
 
