@@ -48,6 +48,8 @@ pip install -r requirements.txt
 python Excel_to_json.py	    --> rigenera data/prodotto.json dall'Excel
 python prova_tabelle.py     --> esegue l'MPR e crea risultati_mrp.xlsx
 
+streamlit run app.py
+
 
 
 # Parametri principali
@@ -68,7 +70,7 @@ python prova_tabelle.py     --> esegue l'MPR e crea risultati_mrp.xlsx
 - [x] Esplosione MRP completa
 - [x] Tabelle sintesi ed export Excel
 - [x] Scenari a confronto (tutto L4L / tutto POQ)
-- [ ] Dashboard Streamlit
+- [x] Dashboard Streamlit
 - [x] Test automatici (pytest)
 - [ ] Relazione finale
 
