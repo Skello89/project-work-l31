@@ -76,7 +76,7 @@ def mostra_dettaglio(titolo: str, tabella: pd.DataFrame, evidenzia: bool = False
 
 
 #impostazioni della pagina e barra laterale
-st.set_page_config(page_title="MRP - Project Work 27", layout="wide")
+st.set_page_config(page_title="MRP - Project Work 27", page_icon="📦", layout="wide")
 banner = CARTELLA_ASSETS / "banner.html"
 
 if banner.exists():
